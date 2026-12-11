@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "phrases": [
     {
       "text": "pro-resistance media reported that",
@@ -11,6 +11,18 @@
     },
     {
       "text": "media reported that"
+    },
+    {
+      "text": "Group 1: Kachin, Chin, Rakhine, Ayeyarwady, Shan and Magway",
+      "trigger": "group1/"
+    },
+    {
+      "text": "Group 2: Sagaing, Mandalay, Bago, Nay Pyi Taw, Yangon, Kayin, Kayah, Mon and Tanintharyi",
+      "trigger": "group2/"
+    },
+    {
+      "text": "Group 1: Kachin, Chin, Rakhine, Ayeyarwady, Shan and Magway. Group 2: Sagaing, Mandalay, Bago, Nay Pyi Taw, Yangon, Kayin, Kayah, Mon and Tanintharyi",
+      "trigger": "groups/"
     },
     {
       "text": "Kyauk Myaung-based LIB 12 barracks (Shwebo Township)",
