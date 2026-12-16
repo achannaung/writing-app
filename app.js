@@ -85,6 +85,12 @@
         "Shwethaungyan Town (Pathein Township, Ayeyarwady Region)": "Shwethaungyan Town (Pathein Township, Ayeyarwaddy Region)",
         "Ta Loke Htaw Town (Hinthada Township, Ayeyarwady Region)": "Ta Loke Htaw Town (Hinthada Township, Ayeyarwaddy Region)"
       }
+    },
+    5: {
+      remove: [
+        "Yekyi Township (Ayeyarwaddy Region)",
+        "Yekyi Township (Ayeyarwady Region)"
+      ]
     }
   };
 
@@ -317,24 +323,43 @@
     var changed = false;
     for (var version = fromVersion + 1; version <= seedVersion; version += 1) {
       var migration = SEED_MIGRATIONS[version];
-      if (!migration || !migration.rename) continue;
+      if (!migration) continue;
       var rename = migration.rename;
-      phrases = phrases.map(function (text) {
-        if (rename[text]) { changed = true; return rename[text]; }
-        return text;
-      });
-      removedSeeds = removedSeeds.map(function (text) {
-        if (rename[text]) { changed = true; return rename[text]; }
-        return text;
-      });
-      var storedPins = read(LS.pinned, []);
-      if (Array.isArray(storedPins)) {
-        var pinsChanged = false;
-        storedPins = storedPins.map(function (text) {
-          if (rename[text]) { pinsChanged = true; return rename[text]; }
+      if (rename) {
+        phrases = phrases.map(function (text) {
+          if (rename[text]) { changed = true; return rename[text]; }
           return text;
         });
-        if (pinsChanged) persist(LS.pinned, uniqueByLower(storedPins));
+        removedSeeds = removedSeeds.map(function (text) {
+          if (rename[text]) { changed = true; return rename[text]; }
+          return text;
+        });
+        var storedPins = read(LS.pinned, []);
+        if (Array.isArray(storedPins)) {
+          var pinsChanged = false;
+          storedPins = storedPins.map(function (text) {
+            if (rename[text]) { pinsChanged = true; return rename[text]; }
+            return text;
+          });
+          if (pinsChanged) persist(LS.pinned, uniqueByLower(storedPins));
+        }
+      }
+      if (migration.remove && migration.remove.length) {
+        var removeSet = byLower(migration.remove);
+        phrases = phrases.filter(function (text) {
+          if (removeSet[text.toLowerCase()]) { changed = true; return false; }
+          return true;
+        });
+        removedSeeds = removedSeeds.filter(function (text) {
+          return !removeSet[text.toLowerCase()];
+        });
+        var pinsBeforeRemove = read(LS.pinned, []);
+        if (Array.isArray(pinsBeforeRemove)) {
+          var keptPins = pinsBeforeRemove.filter(function (text) {
+            return !removeSet[text.toLowerCase()];
+          });
+          if (keptPins.length !== pinsBeforeRemove.length) persist(LS.pinned, keptPins);
+        }
       }
     }
     if (changed) {
