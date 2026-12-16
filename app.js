@@ -11,7 +11,8 @@
     history: "writingApp.history.v1",
     seedVersion: "writingApp.seedVersion.v1",
     removedSeeds: "writingApp.removedSeeds.v1",
-    pinned: "writingApp.pinned.v1"
+    pinned: "writingApp.pinned.v1",
+    usage: "writingApp.usage.v1"
   };
 
   var HISTORY_LIMIT = 30;
@@ -343,6 +344,18 @@
           });
           if (pinsChanged) persist(LS.pinned, uniqueByLower(storedPins));
         }
+        var storedUsage = read(LS.usage, {});
+        if (storedUsage && typeof storedUsage === "object" && !Array.isArray(storedUsage)) {
+          var usageChanged = false;
+          Object.keys(storedUsage).forEach(function (text) {
+            if (rename[text]) {
+              storedUsage[rename[text]] = (storedUsage[rename[text]] || 0) + storedUsage[text];
+              delete storedUsage[text];
+              usageChanged = true;
+            }
+          });
+          if (usageChanged) persist(LS.usage, storedUsage);
+        }
       }
       if (migration.remove && migration.remove.length) {
         var removeSet = byLower(migration.remove);
@@ -359,6 +372,17 @@
             return !removeSet[text.toLowerCase()];
           });
           if (keptPins.length !== pinsBeforeRemove.length) persist(LS.pinned, keptPins);
+        }
+        var usageBeforeRemove = read(LS.usage, {});
+        if (usageBeforeRemove && typeof usageBeforeRemove === "object" && !Array.isArray(usageBeforeRemove)) {
+          var usageRemoved = false;
+          Object.keys(usageBeforeRemove).forEach(function (text) {
+            if (removeSet[text.toLowerCase()]) {
+              delete usageBeforeRemove[text];
+              usageRemoved = true;
+            }
+          });
+          if (usageRemoved) persist(LS.usage, usageBeforeRemove);
         }
       }
     }
@@ -446,6 +470,38 @@
 
   function isPinned(text) {
     return !!pinnedSet[text.toLowerCase()];
+  }
+
+  // How often each phrase has been inserted; frequent phrases rank
+  // higher in suggestions. Counts for phrases that no longer exist
+  // are dropped on load.
+  var usage = read(LS.usage, {});
+  if (!usage || typeof usage !== "object" || Array.isArray(usage)) usage = {};
+  (function sanitizeUsage() {
+    var present = byLower(phrases);
+    var clean = {};
+    Object.keys(usage).forEach(function (text) {
+      var count = usage[text];
+      if (present[text.toLowerCase()] && typeof count === "number" && count > 0) {
+        clean[text] = Math.floor(count);
+      }
+    });
+    usage = clean;
+  })();
+
+  function usageCount(text) {
+    return usage[text] || 0;
+  }
+
+  function recordUsage(text) {
+    if (phrases.indexOf(text) === -1) return; // e.g. date/ and time/ inserts
+    usage[text] = (usage[text] || 0) + 1;
+    if (usage[text] > 1000) {
+      Object.keys(usage).forEach(function (key) {
+        usage[key] = Math.floor(usage[key] / 2);
+      });
+    }
+    persist(LS.usage, usage);
   }
 
   // Pinned phrases come first, both in the Auto text list and in
@@ -594,8 +650,12 @@
     }
 
     // Longest, most specific shortcut wins, and shorter matches inside it are dropped.
+    // Equal-length shortcuts rank pinned first, then by how often each phrase is used.
     triggerMatches.sort(function (a, b) {
-      return b.replaceLength - a.replaceLength || (a.trigger < b.trigger ? -1 : a.trigger > b.trigger ? 1 : 0);
+      return b.replaceLength - a.replaceLength ||
+        (isPinned(b.text) ? 1 : 0) - (isPinned(a.text) ? 1 : 0) ||
+        usageCount(b.text) - usageCount(a.text) ||
+        (a.trigger < b.trigger ? -1 : a.trigger > b.trigger ? 1 : 0);
     });
     var keptStart = -1;
     var triggers = [];
@@ -605,6 +665,23 @@
       keptStart = start;
       triggers.push(match);
     });
+
+    // Two-word match: "ye township" or "kanbalu townsh" still finds the
+    // phrase, even though the space ends the single-word token.
+    var twoWordMatches = [];
+    var twoToken = before.match(/(\S+)\s+(\S+)$/);
+    if (twoToken) {
+      var twoText = (twoToken[1] + " " + twoToken[2]).toLowerCase();
+      if (twoText.length >= 4) {
+        for (var k = 0; k < phraseIndex.length; k += 1) {
+          var twoPhrase = phraseIndex[k];
+          if (twoPhrase.lower.indexOf(twoText) === 0 && twoPhrase.text.length > twoText.length && !seen[twoPhrase.text]) {
+            seen[twoPhrase.text] = true;
+            twoWordMatches.push({ text: twoPhrase.text, trigger: "", replaceLength: twoToken[0].length });
+          }
+        }
+      }
+    }
 
     if (token.length >= 2) {
       for (var j = 0; j < phraseIndex.length; j += 1) {
@@ -616,7 +693,15 @@
       }
     }
 
-    return triggers.concat(phraseMatches).slice(0, SUGGESTION_LIMIT);
+    // Pinned phrases first, then most-used; list order breaks ties.
+    function byPinThenUsage(a, b) {
+      var pinDiff = (isPinned(b.text) ? 1 : 0) - (isPinned(a.text) ? 1 : 0);
+      return pinDiff || usageCount(b.text) - usageCount(a.text);
+    }
+    twoWordMatches.sort(byPinThenUsage);
+    phraseMatches.sort(byPinThenUsage);
+
+    return triggers.concat(twoWordMatches, phraseMatches).slice(0, SUGGESTION_LIMIT);
   }
 
   function renderSuggestions() {
@@ -679,6 +764,7 @@
 
     var insert = /\s$/.test(match.text) ? match.text : match.text + " ";
     replaceRange(insert, start, end);
+    recordUsage(match.text);
     hideSuggestions();
     editor.focus();
     afterEdit();
@@ -708,6 +794,11 @@
       var pinKey = text.toLowerCase();
       pinned = pinned.filter(function (p) { return p.toLowerCase() !== pinKey; });
       savePinned();
+    }
+
+    if (usage[text]) {
+      delete usage[text];
+      persist(LS.usage, usage);
     }
 
     var seed = seeds.filter(function (s) { return s.text === text; })[0];
@@ -1047,6 +1138,7 @@
       draft: editor.value,
       phrases: phrases.slice(),
       pinned: pinned.slice(),
+      usage: Object.assign({}, usage),
       history: history.slice()
     };
     download(
@@ -1098,6 +1190,19 @@
             return typeof p === "string" && restored[p.toLowerCase()];
           }));
           savePinned();
+        }
+
+        if (data.usage && typeof data.usage === "object" && !Array.isArray(data.usage)) {
+          var restoredForUsage = byLower(phrases);
+          var cleanUsage = {};
+          Object.keys(data.usage).forEach(function (text) {
+            var count = data.usage[text];
+            if (restoredForUsage[text.toLowerCase()] && typeof count === "number" && count > 0) {
+              cleanUsage[text] = Math.floor(count);
+            }
+          });
+          usage = cleanUsage;
+          persist(LS.usage, usage);
         }
 
         rebuildIndex();
