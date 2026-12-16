@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "phrases": [
     {
       "text": "pro-resistance media reported that",
@@ -13,7 +13,7 @@
       "text": "media reported that"
     },
     {
-      "text": "Group 1: Kachin, Chin, Rakhine, Ayeyarwady, Shan and Magway",
+      "text": "Group 1: Kachin, Chin, Rakhine, Ayeyarwaddy, Shan and Magway",
       "trigger": "group1/"
     },
     {
@@ -21,7 +21,7 @@
       "trigger": "group2/"
     },
     {
-      "text": "Group 1: Kachin, Chin, Rakhine, Ayeyarwady, Shan and Magway. Group 2: Sagaing, Mandalay, Bago, Nay Pyi Taw, Yangon, Kayin, Kayah, Mon and Tanintharyi",
+      "text": "Group 1: Kachin, Chin, Rakhine, Ayeyarwaddy, Shan and Magway. Group 2: Sagaing, Mandalay, Bago, Nay Pyi Taw, Yangon, Kayin, Kayah, Mon and Tanintharyi",
       "trigger": "groups/"
     },
     {
@@ -566,85 +566,85 @@
       "text": "Waingmaw Township (Kachin State)"
     },
     {
-      "text": "Bogale Township (Ayeyarwady Region)"
+      "text": "Bogale Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Danubyu Township (Ayeyarwady Region)"
+      "text": "Danubyu Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Dedaye Township (Ayeyarwady Region)"
+      "text": "Dedaye Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Einme Township (Ayeyarwady Region)"
+      "text": "Einme Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Hinthada Township (Ayeyarwady Region)"
+      "text": "Hinthada Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Ingapu Township (Ayeyarwady Region)"
+      "text": "Ingapu Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Kangyidaunt Township (Ayeyarwady Region)"
+      "text": "Kangyidaunt Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Kyaiklat Township (Ayeyarwady Region)"
+      "text": "Kyaiklat Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Kyangin Township (Ayeyarwady Region)"
+      "text": "Kyangin Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Kyaunggon Township (Ayeyarwady Region)"
+      "text": "Kyaunggon Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Kyonpyaw Township (Ayeyarwady Region)"
+      "text": "Kyonpyaw Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Labutta Township (Ayeyarwady Region)"
+      "text": "Labutta Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Lemyethna Township (Ayeyarwady Region)"
+      "text": "Lemyethna Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Maubin Township (Ayeyarwady Region)"
+      "text": "Maubin Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Mawlamyinegyun Township (Ayeyarwady Region)"
+      "text": "Mawlamyinegyun Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Myanaung Township (Ayeyarwady Region)"
+      "text": "Myanaung Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Myaungmya Township (Ayeyarwady Region)"
+      "text": "Myaungmya Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Ngapudaw Township (Ayeyarwady Region)"
+      "text": "Ngapudaw Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Nyaungdon Township (Ayeyarwady Region)"
+      "text": "Nyaungdon Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Pantanaw Township (Ayeyarwady Region)"
+      "text": "Pantanaw Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Pathein Township (Ayeyarwady Region)"
+      "text": "Pathein Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Pyapon Township (Ayeyarwady Region)"
+      "text": "Pyapon Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Thabaung Township (Ayeyarwady Region)"
+      "text": "Thabaung Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Wakema Township (Ayeyarwady Region)"
+      "text": "Wakema Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Yegyi Township (Ayeyarwady Region)"
+      "text": "Yegyi Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Yekyi Township (Ayeyarwady Region)"
+      "text": "Yekyi Township (Ayeyarwaddy Region)"
     },
     {
-      "text": "Zalun Township (Ayeyarwady Region)"
+      "text": "Zalun Township (Ayeyarwaddy Region)"
     },
     {
       "text": "Bago Township (Bago Region)"
@@ -1214,66 +1214,66 @@
       "text": "Sinbo Town (Myitkyina Township, Kachin State)"
     },
     {
-      "text": "Ahmar Town (Pyapon Township, Ayeyarwady Region)"
+      "text": "Ahmar Town (Pyapon Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Ahtaung Town (Kyonpyaw Township, Ayeyarwady Region)"
+      "text": "Ahtaung Town (Kyonpyaw Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Ahthoke Town (Yegyi Township, Ayeyarwady Region)"
+      "text": "Ahthoke Town (Yegyi Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Batye Town (Kyangin Township, Ayeyarwady Region)"
+      "text": "Batye Town (Kyangin Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Chaung Thar Town (Pathein Township, Ayeyarwady Region)",
+      "text": "Chaung Thar Town (Pathein Township, Ayeyarwaddy Region)",
       "trigger": "chaungthar/"
     },
     {
-      "text": "Du Yar Town (Hinthada Township, Ayeyarwady Region)",
+      "text": "Du Yar Town (Hinthada Township, Ayeyarwaddy Region)",
       "trigger": "duyar/"
     },
     {
-      "text": "Hainggyikyun Town (Ngapudaw Township, Ayeyarwady Region)"
+      "text": "Hainggyikyun Town (Ngapudaw Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Htoogyi Town (Ingapu Township, Ayeyarwady Region)"
+      "text": "Htoogyi Town (Ingapu Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "In Pin Town (Myanaung Township, Ayeyarwady Region)",
+      "text": "In Pin Town (Myanaung Township, Ayeyarwaddy Region)",
       "trigger": "inpin/"
     },
     {
-      "text": "Kanaung Town (Myanaung Township, Ayeyarwady Region)"
+      "text": "Kanaung Town (Myanaung Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Kyonmangae Town (Wakema Township, Ayeyarwady Region)"
+      "text": "Kyonmangae Town (Wakema Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Labutta (3) Mile Town (Labutta Township, Ayeyarwady Region)",
+      "text": "Labutta (3) Mile Town (Labutta Township, Ayeyarwaddy Region)",
       "trigger": "labuttamile/"
     },
     {
-      "text": "Me Za Li Kone Town (Ingapu Township, Ayeyarwady Region)",
+      "text": "Me Za Li Kone Town (Ingapu Township, Ayeyarwaddy Region)",
       "trigger": "mezalikone/"
     },
     {
-      "text": "Ngathaingchaung Town (Yegyi Township, Ayeyarwady Region)"
+      "text": "Ngathaingchaung Town (Yegyi Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Ngayokekaung Town (Ngapudaw Township, Ayeyarwady Region)"
+      "text": "Ngayokekaung Town (Ngapudaw Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Ngwesaung Town (Pathein Township, Ayeyarwady Region)"
+      "text": "Ngwesaung Town (Pathein Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Pyinsalu Town (Labutta Township, Ayeyarwady Region)"
+      "text": "Pyinsalu Town (Labutta Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Shwethaungyan Town (Pathein Township, Ayeyarwady Region)"
+      "text": "Shwethaungyan Town (Pathein Township, Ayeyarwaddy Region)"
     },
     {
-      "text": "Ta Loke Htaw Town (Hinthada Township, Ayeyarwady Region)",
+      "text": "Ta Loke Htaw Town (Hinthada Township, Ayeyarwaddy Region)",
       "trigger": "talokehtaw/"
     },
     {

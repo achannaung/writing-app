@@ -33,6 +33,58 @@
         "aridropped some packages of rations and ammunition": "airdropped some packages of rations and ammunition",
         "pro-military media reported that ": "pro-military media reported that"
       }
+    },
+    4: {
+      rename: {
+        "Group 1: Kachin, Chin, Rakhine, Ayeyarwady, Shan and Magway": "Group 1: Kachin, Chin, Rakhine, Ayeyarwaddy, Shan and Magway",
+        "Group 1: Kachin, Chin, Rakhine, Ayeyarwady, Shan and Magway. Group 2: Sagaing, Mandalay, Bago, Nay Pyi Taw, Yangon, Kayin, Kayah, Mon and Tanintharyi": "Group 1: Kachin, Chin, Rakhine, Ayeyarwaddy, Shan and Magway. Group 2: Sagaing, Mandalay, Bago, Nay Pyi Taw, Yangon, Kayin, Kayah, Mon and Tanintharyi",
+        "Bogale Township (Ayeyarwady Region)": "Bogale Township (Ayeyarwaddy Region)",
+        "Danubyu Township (Ayeyarwady Region)": "Danubyu Township (Ayeyarwaddy Region)",
+        "Dedaye Township (Ayeyarwady Region)": "Dedaye Township (Ayeyarwaddy Region)",
+        "Einme Township (Ayeyarwady Region)": "Einme Township (Ayeyarwaddy Region)",
+        "Hinthada Township (Ayeyarwady Region)": "Hinthada Township (Ayeyarwaddy Region)",
+        "Ingapu Township (Ayeyarwady Region)": "Ingapu Township (Ayeyarwaddy Region)",
+        "Kangyidaunt Township (Ayeyarwady Region)": "Kangyidaunt Township (Ayeyarwaddy Region)",
+        "Kyaiklat Township (Ayeyarwady Region)": "Kyaiklat Township (Ayeyarwaddy Region)",
+        "Kyangin Township (Ayeyarwady Region)": "Kyangin Township (Ayeyarwaddy Region)",
+        "Kyaunggon Township (Ayeyarwady Region)": "Kyaunggon Township (Ayeyarwaddy Region)",
+        "Kyonpyaw Township (Ayeyarwady Region)": "Kyonpyaw Township (Ayeyarwaddy Region)",
+        "Labutta Township (Ayeyarwady Region)": "Labutta Township (Ayeyarwaddy Region)",
+        "Lemyethna Township (Ayeyarwady Region)": "Lemyethna Township (Ayeyarwaddy Region)",
+        "Maubin Township (Ayeyarwady Region)": "Maubin Township (Ayeyarwaddy Region)",
+        "Mawlamyinegyun Township (Ayeyarwady Region)": "Mawlamyinegyun Township (Ayeyarwaddy Region)",
+        "Myanaung Township (Ayeyarwady Region)": "Myanaung Township (Ayeyarwaddy Region)",
+        "Myaungmya Township (Ayeyarwady Region)": "Myaungmya Township (Ayeyarwaddy Region)",
+        "Ngapudaw Township (Ayeyarwady Region)": "Ngapudaw Township (Ayeyarwaddy Region)",
+        "Nyaungdon Township (Ayeyarwady Region)": "Nyaungdon Township (Ayeyarwaddy Region)",
+        "Pantanaw Township (Ayeyarwady Region)": "Pantanaw Township (Ayeyarwaddy Region)",
+        "Pathein Township (Ayeyarwady Region)": "Pathein Township (Ayeyarwaddy Region)",
+        "Pyapon Township (Ayeyarwady Region)": "Pyapon Township (Ayeyarwaddy Region)",
+        "Thabaung Township (Ayeyarwady Region)": "Thabaung Township (Ayeyarwaddy Region)",
+        "Wakema Township (Ayeyarwady Region)": "Wakema Township (Ayeyarwaddy Region)",
+        "Yegyi Township (Ayeyarwady Region)": "Yegyi Township (Ayeyarwaddy Region)",
+        "Yekyi Township (Ayeyarwady Region)": "Yekyi Township (Ayeyarwaddy Region)",
+        "Zalun Township (Ayeyarwady Region)": "Zalun Township (Ayeyarwaddy Region)",
+        "Ahmar Town (Pyapon Township, Ayeyarwady Region)": "Ahmar Town (Pyapon Township, Ayeyarwaddy Region)",
+        "Ahtaung Town (Kyonpyaw Township, Ayeyarwady Region)": "Ahtaung Town (Kyonpyaw Township, Ayeyarwaddy Region)",
+        "Ahthoke Town (Yegyi Township, Ayeyarwady Region)": "Ahthoke Town (Yegyi Township, Ayeyarwaddy Region)",
+        "Batye Town (Kyangin Township, Ayeyarwady Region)": "Batye Town (Kyangin Township, Ayeyarwaddy Region)",
+        "Chaung Thar Town (Pathein Township, Ayeyarwady Region)": "Chaung Thar Town (Pathein Township, Ayeyarwaddy Region)",
+        "Du Yar Town (Hinthada Township, Ayeyarwady Region)": "Du Yar Town (Hinthada Township, Ayeyarwaddy Region)",
+        "Hainggyikyun Town (Ngapudaw Township, Ayeyarwady Region)": "Hainggyikyun Town (Ngapudaw Township, Ayeyarwaddy Region)",
+        "Htoogyi Town (Ingapu Township, Ayeyarwady Region)": "Htoogyi Town (Ingapu Township, Ayeyarwaddy Region)",
+        "In Pin Town (Myanaung Township, Ayeyarwady Region)": "In Pin Town (Myanaung Township, Ayeyarwaddy Region)",
+        "Kanaung Town (Myanaung Township, Ayeyarwady Region)": "Kanaung Town (Myanaung Township, Ayeyarwaddy Region)",
+        "Kyonmangae Town (Wakema Township, Ayeyarwady Region)": "Kyonmangae Town (Wakema Township, Ayeyarwaddy Region)",
+        "Labutta (3) Mile Town (Labutta Township, Ayeyarwady Region)": "Labutta (3) Mile Town (Labutta Township, Ayeyarwaddy Region)",
+        "Me Za Li Kone Town (Ingapu Township, Ayeyarwady Region)": "Me Za Li Kone Town (Ingapu Township, Ayeyarwaddy Region)",
+        "Ngathaingchaung Town (Yegyi Township, Ayeyarwady Region)": "Ngathaingchaung Town (Yegyi Township, Ayeyarwaddy Region)",
+        "Ngayokekaung Town (Ngapudaw Township, Ayeyarwady Region)": "Ngayokekaung Town (Ngapudaw Township, Ayeyarwaddy Region)",
+        "Ngwesaung Town (Pathein Township, Ayeyarwady Region)": "Ngwesaung Town (Pathein Township, Ayeyarwaddy Region)",
+        "Pyinsalu Town (Labutta Township, Ayeyarwady Region)": "Pyinsalu Town (Labutta Township, Ayeyarwaddy Region)",
+        "Shwethaungyan Town (Pathein Township, Ayeyarwady Region)": "Shwethaungyan Town (Pathein Township, Ayeyarwaddy Region)",
+        "Ta Loke Htaw Town (Hinthada Township, Ayeyarwady Region)": "Ta Loke Htaw Town (Hinthada Township, Ayeyarwaddy Region)"
+      }
     }
   };
 
@@ -275,6 +327,15 @@
         if (rename[text]) { changed = true; return rename[text]; }
         return text;
       });
+      var storedPins = read(LS.pinned, []);
+      if (Array.isArray(storedPins)) {
+        var pinsChanged = false;
+        storedPins = storedPins.map(function (text) {
+          if (rename[text]) { pinsChanged = true; return rename[text]; }
+          return text;
+        });
+        if (pinsChanged) persist(LS.pinned, uniqueByLower(storedPins));
+      }
     }
     if (changed) {
       phrases = uniqueByLower(phrases);
