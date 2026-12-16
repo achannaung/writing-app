@@ -809,7 +809,8 @@
       "text": "Thaton Township (Mon State)"
     },
     {
-      "text": "Ye Township (Mon State)"
+      "text": "Ye Township (Mon State)",
+      "trigger": "ye/"
     },
     {
       "text": "Bawlakhe Township (Kayah State)"
